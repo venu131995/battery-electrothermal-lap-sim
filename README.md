@@ -31,7 +31,7 @@ ambient temperature (10 to 23 degC), all logged at 0.1-1 s with the cell case te
   87 % SOC; above that the discharge branch is shifted by the half-gap measured just below.
 * **dU** is the hysteresis offset of the discharge branch, fitted per SOC level (-40 to -118 mV, the same size as the
   measured C/20 half-gap of 53-77 mV, as it should be).
-* **Butler-Volmer term.** A linear R0 alone left 128 mV pulse errors at 0 degC because the drop is not linear in
+* **Butler-Volmer term.** A linear R0 alone left large pulse errors at 0 degC because the drop is not linear in
   current. The five pulse currents (0.5-6C) at each SOC level separate the ohmic and the charge-transfer parts.
   The double-layer time constant is far below the 1 s logging step, so the term is instantaneous.
 * **Two relaxation times** per temperature, shared by all SOC levels: 10.8 s and 435 s at 25 degC, 6.1 s and
@@ -75,10 +75,14 @@ Voltage and temperature on the held-out cycles (fit: HPPC tests and the C/20 tes
 | 25 degC US06 (thermal fit) | 32.0 | +15.5 | 0.50 | 7.4 / 6.1 |
 | 10 degC rising ambient, Cycles 1-4 | 57-70 | +46 to +56 | 0.61-0.65 | 13.9-17.0 / 13.4-15.5 |
 
+![held-out NN cycle at 25 degC](figures/drive_nn_25C.png)
+
 HPPC fit quality (pulse samples only): 13.3 mV at 25 degC, 16.6 mV at 10 degC, 23.6 mV at 0 degC, roughly equal
 at all C-rates (8-16 mV at 25 degC from 0.5C to 6C), so the Butler-Volmer term captures the current dependence.
 The lowest-SOC levels at 0 and 10 degC, where R0 ran onto its bound (deep discharge, not identifiable), are left
 out of the tables.
+
+![HPPC fit at 0 degC](figures/hppc_fit_0C.png)
 
 | Stint, 15 laps | Time | Max cell temperature |
 |---|---|---|
@@ -90,8 +94,10 @@ out of the tables.
 A warmer cell has lower resistance and so more power: the cold start loses 0.4 s on lap 1 and the liquid-cooled
 pack is slightly slower than the air-cooled one in the final, voltage-limited laps.
 
-Figures: `figures/ocv.png`, `hppc_parameters.png`, `hppc_fit_0C.png`, `drive_us06_25C.png`, `drive_nn_25C.png`,
-`drive_trise10_cycle1.png`, `power_capability_map.png` (10 s power vs SOC and temperature), `stint.png`.
+![stint](figures/stint.png)
+
+Other figures: `figures/ocv.png`, `hppc_parameters.png`, `drive_us06_25C.png`, `drive_trise10_cycle1.png`,
+`power_capability_map.png` (10 s power vs SOC and temperature).
 All numbers: `results/summary.json`.
 
 ## Verification and balances

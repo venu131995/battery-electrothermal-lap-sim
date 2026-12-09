@@ -1,6 +1,6 @@
 """Quasi-steady-state lap-time simulation with the cell model in the loop.
 
-Vehicle and track are ILLUSTRATIVE (round numbers for a light single-seater on a synthetic 2.6 km circuit,
+Vehicle and track are ILLUSTRATIVE (round numbers for a light single-seater on a synthetic 2.4 km circuit,
 not any real car or venue). The point is the coupling: the battery state (SOC, temperature, polarisation)
 sets the power the car can use, and the lap's power trace drives the battery model.
 
@@ -50,7 +50,7 @@ class Pack:
 
 
 def synthetic_track(ds: float = 2.0):
-    """2.6 km circuit: (length m, radius m; inf = straight). Closes on itself only in length, not geometry."""
+    """2.4 km circuit: (length m, radius m; inf = straight). Closes on itself only in length, not geometry."""
     segs = [(450, np.inf), (60, 25), (180, np.inf), (90, 60), (250, np.inf), (70, 20), (120, np.inf),
             (150, 120), (300, np.inf), (55, 18), (160, np.inf), (110, 45), (220, np.inf), (85, 30), (100, np.inf)]
     kappa = np.concatenate([np.full(int(L / ds), 0.0 if np.isinf(R) else 1.0 / R) for L, R in segs])
