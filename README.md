@@ -127,3 +127,9 @@ All numbers: `results/summary.json`.
     python scripts/download_data.py      # 56 MB subset into data/raw
     python scripts/run_all.py            # about 7 min on one core
     pytest tests
+
+If `download_data.py` stops with "download failed" or "Mendeley returned a web page", the site is blocking scripted downloads.
+Download these folders by hand from the [dataset page](https://doi.org/10.17632/wykht8y7tg.1) and put their
+.mat files under `data/raw/`, replacing spaces by underscores: `25degC/5 pulse disch`,
+`25degC/C20 OCV and 1C discharge tests_start_of_tests`, `25degC/Drive cycles`, `10degC/5 pulse test`,
+`0degC/5 pulse` and `10degC Trise` (e.g. `data/raw/25degC/Drive_cycles/*.mat`).
